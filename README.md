@@ -21,7 +21,7 @@ A native widget for KDE Plasma 6 that brings a smooth, responsive macOS dock-lik
   - [Capsule Styling, Native Blur, and Liquid Glass](#capsule-styling-native-blur-and-liquid-glass)
   - [External Running Indicator Dots](#external-running-indicator-dots)
   - [Pinned and Running Tasks Divider](#pinned-and-running-tasks-divider)
-  - [Native Task Manager Shortcuts (Meta+1..9)](#native-task-manager-shortcuts-meta19)
+  - [Pinned App Shortcuts (Super + 1–9)](#pinned-app-shortcuts-super--19)
   - [All-Edge Screen Placement Support](#all-edge-screen-placement-support)
 - [How It Works and Architectural Decisions](#how-it-works-and-architectural-decisions)
   - [Why Build on Icons-Only Task Manager](#why-build-on-icons-only-task-manager)
@@ -244,11 +244,16 @@ The dock automatically generates a subtle vertical or horizontal separator line 
 
 - **How to use**: Pin favorite applications to your dock. When you open an unpinned app, a clean translucent divider appears automatically between the launcher section and the open window section.
 
-### Native Task Manager Shortcuts (Meta+1..9)
+### Pinned App Shortcuts (Super + 1–9)
 
-The dock natively supports KDE Plasma's global task activation shortcuts. Pressing **`Meta + 1`** through **`Meta + 9`** (Windows key + number) launches the corresponding pinned app, activates its running window, or cycles through window groups without needing manual shortcut configuration.
+Press **Super + 1** through **Super + 9** to launch or activate the app at the matching dock position without touching the mouse.
 
-- **How to use**: Press **`Super` / `Meta` + `1..9`** on your keyboard to instantly interact with the 1st through 9th items in your dock.
+- **Disabled by default**: Open **Configure macOS Dock → Shortcuts** and enable **Enable Super+1–9 shortcuts**.
+- **How it works**: A pinned app follows the same behavior as clicking its icon: it launches if not running, activates if running, and cycles through windows when grouped.
+- **Dock settings**: The same page lets you restrict shortcuts to pinned apps and choose whether shortcuts launch apps that are not running.
+- **Customizing keys**: The shortcuts are registered with KDE's global shortcut system, so individual key bindings can also be changed or cleared under **System Settings → Shortcuts → macOS Dock**. Customized bindings are saved by the dock and survive plasmashell restarts.
+- **Plasma's stock shortcuts**: Plasma's built-in Task Manager registers the same `Super + 1–9` shortcuts. While the dock shortcuts are enabled, the dock temporarily makes those stock actions inactive without modifying your saved keybindings. They are restored when you disable the dock shortcuts or remove the dock.
+- **Note**: Requires Plasma 6.4 or newer (the D-Bus signal support used to receive global shortcuts). On Plasma 6.3 the dock works normally, but these shortcuts are unavailable.
 
 ### All-Edge Screen Placement Support
 
